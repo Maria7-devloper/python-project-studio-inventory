@@ -1,0 +1,26 @@
+[
+  {
+    "supplier_id": 1,
+    "supplier_name": "TechSource",
+    "contact_person": "Ali",
+    "phone": "0300-0000000",
+    "email": "ali@example.com",
+    "address": "Lahore"
+  },
+  {
+    "supplier_id": 2,
+    "supplier_name": "PaperHouse",
+    "contact_person": "Sara",
+    "phone": "0300-0000000",
+    "email": "sara@example.com",
+    "address": "Multan"
+  },
+  {
+    "supplier_id": 3,
+    "supplier_name": "City Traders",
+    "contact_person": "muazzam",
+    "phone": "0300-12345678",
+    "email": "muazzam@gmail.com",
+    "address": "lahore"
+  }
+]

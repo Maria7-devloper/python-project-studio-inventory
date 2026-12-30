@@ -1,0 +1,57 @@
+[
+  {
+    "product_id": 1,
+    "product_name": "Mouse",
+    "category_id": 1,
+    "supplier_id": 1,
+    "purchase_price": 800.0,
+    "selling_price": 1200.0,
+    "quantity": 13,
+    "reorder_level": 3,
+    "created_at": "2026-12-26 10:26"
+  },
+  {
+    "product_id": 2,
+    "product_name": "Keyboard",
+    "category_id": 1,
+    "supplier_id": 1,
+    "purchase_price": 1500.0,
+    "selling_price": 2200.0,
+    "quantity": 2,
+    "reorder_level": 3,
+    "created_at": "2026-12-26 10:26"
+  },
+  {
+    "product_id": 3,
+    "product_name": "Notebook",
+    "category_id": 2,
+    "supplier_id": 2,
+    "purchase_price": 100.0,
+    "selling_price": 160.0,
+    "quantity": 65,
+    "reorder_level": 10,
+    "created_at": "2026-12-26 10:26"
+  },
+  {
+    "product_id": 4,
+    "product_name": "USB Cable",
+    "category_id": 1,
+    "supplier_id": 1,
+    "purchase_price": 200.0,
+    "selling_price": 350.0,
+    "quantity": 0,
+    "reorder_level": 5,
+    "created_at": "2026-12-26 10:26"
+  },
+  {
+    "product_id": 5,
+    "product_name": "Office Chair",
+    "category_id": 3,
+    "supplier_id": 3,
+    "purchase_price": 3000.0,
+    "selling_price": 4500.0,
+    "quantity": 17,
+    "reorder_level": 4,
+    "created_at": "2026-12-27 06:24"
+  }
+]

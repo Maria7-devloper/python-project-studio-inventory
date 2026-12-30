@@ -1,0 +1,289 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventory</title>
+<style>:root{--teal:#128a7e;--soft:#e3f4f1;--ink:#1f3a37;--line:#e4efed}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#f5faf9;color:var(--ink)}
+nav{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;transition:width .2s}
+.brand{display:flex;justify-content:space-between;align-items:center;margin:0 4px 20px;font-size:20px;color:var(--teal)}
+.brand button{background:var(--soft);color:var(--teal);padding:4px 12px;font-size:20px}
+nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-bottom:4px;border-radius:12px;color:#55716d;text-decoration:none}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--teal);color:#fff}
+svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini nav{width:68px;padding:16px 10px}.mini nav span,.mini .brand b{display:none}.mini .brand{justify-content:center;margin:0 0 20px}
+main{flex:1;min-width:0;padding:16px 28px 32px}
+header{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}header form{flex:1;max-width:420px}header input{width:100%}
+h1{margin:0 0 20px;padding:40px 28px 20px;border-radius:20px;font-size:28px;background:radial-gradient(circle at 70% 0,#fff 0,transparent 40%),linear-gradient(120deg,#cdeee8,#dcecf9)}
+h3{margin:20px 0 10px}
+.box,.cards div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(18,138,126,.06)}
+.box{margin-bottom:16px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+tr:hover td{background:#f7fcfb}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+input,select{padding:9px 14px;border:1px solid #d5e7e4;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button,.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 18px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(1.1)}.del{background:#fde8e8;color:#b23b3b;padding:3px 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.cards b{display:block;font-size:26px}
+.cards div:nth-child(1){background:#e6f6f3}.cards div:nth-child(2){background:#eaf2fd}.cards div:nth-child(3){background:#fff5e2}.cards div:nth-child(4){background:#f2edfc}
+.msg{padding:12px 16px;border-radius:12px}.ok{background:#dcf4e6}.error{background:#fde8e8;color:#8f2525}
+@media(max-width:700px){nav{width:68px;padding:12px 8px}nav span,.brand b,.brand button{display:none}main{padding:12px}}
+.topbar{margin-bottom:16px;padding:22px 28px;border-radius:20px;background:linear-gradient(120deg,#0f766e,#14a3a0 55%,#3b82c4);color:#fff;font-size:28px;font-weight:700;text-align:center}
+h1{padding:18px 24px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:12px 28px;border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(18,138,126,.1);background:linear-gradient(115deg,#d6f4e8,#dcecfb 38%,#ebe5fb 70%,#fde4ee)}
+.hero h1{margin:0;padding:0;background:none;font-size:32px}.hero p{margin:4px 0 0;color:#47635f}
+.hero .art{width:220px;height:130px;flex-shrink:0;stroke:none;fill:initial;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(max-width:900px){.hero .art{width:160px;height:95px}.hero h1{font-size:26px}}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center;padding:16px}}
+@media(prefers-reduced-motion:reduce){.hero .art{animation:none}}
+header>form:first-child{margin-right:auto;width:100%}
+section{display:none}section.show{display:block}</style></head><body>
+<script>try{if(localStorage.getItem('mini')==='1')document.body.classList.add('mini')}catch(e){}</script>
+
+
+<nav>
+<div class="brand"><b>Stockly</b><button type="button" aria-label="Expand or collapse menu"
+ onclick="var m=document.body.classList.toggle('mini');try{localStorage.setItem('mini',m?'1':'0')}catch(e){}">&#9776;</button></div>
+<a href="#dashboard" title="Dashboard" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Dashboard</span></a>
+<a href="#categories" title="Categories" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>Categories</span></a>
+<a href="#suppliers" title="Suppliers" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 100-.1M17 19a2 2 0 100-.1"/></svg><span>Suppliers</span></a>
+<a href="#products" title="Products" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/></svg><span>Products</span></a>
+<a href="#purchases" title="Purchases" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h.1M17 20h.1"/></svg><span>Purchases</span></a>
+<a href="#sales" title="Sales" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Sales</span></a>
+<a href="#stock" title="Stock" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Stock</span></a>
+<a href="#reports" title="Reports" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports</span></a>
+</nav>
+<main>
+<div class="topbar">Inventory Management System</div>
+<header><form action="/m/products"><input name="q" placeholder="Search products..." aria-label="Search products"></form>
+<a class="btn" href="#sales">+ New sale</a></header><section id="dashboard">
+
+
+<section class="hero">
+<div><h1>Dashboard</h1><p>Track your inventory, manage your business efficiently!</p></div>
+<svg class="art" viewBox="0 0 220 130" aria-hidden="true">
+<ellipse cx="110" cy="122" rx="95" ry="7" fill="#1f3a37" opacity=".08"/>
+<path d="M20 58l35-14 35 14-35 14z" fill="#d8f3e8"/><path d="M20 58l35 14v46l-35-14z" fill="#8fd6bd"/><path d="M90 58L55 72v46l35-14z" fill="#b5e6d3"/>
+<path d="M62 30l30-12 30 12-30 12z" fill="#e6f2fd"/><path d="M62 30l30 12v36l-30-12z" fill="#93c5ee"/><path d="M122 30L92 42v36l30-12z" fill="#bcdcf6"/>
+<g transform="rotate(7 165 70)"><rect x="132" y="22" width="66" height="92" rx="9" fill="#a99be0"/><rect x="139" y="32" width="52" height="75" rx="5" fill="#fff"/><rect x="151" y="15" width="28" height="14" rx="5" fill="#f2a9c4"/>
+<path d="M145 49l4 4 7-8M145 68l4 4 7-8M145 87l4 4 7-8" fill="none" stroke="#2fa98c" stroke-width="3"/><path d="M162 51h22M162 70h22M162 89h16" stroke="#c9c2ee" stroke-width="4"/></g>
+</svg></section>
+<div class="cards">
+<div>Products<b>4</b></div>
+<div>Stock units<b>80</b></div>
+<div>Stock value<b>Rs 19,900</b></div>
+<div>Revenue<b>Rs 3,200</b></div></div>
+<p><a class="btn" href="#sales">New sale</a>
+<a class="btn" href="#purchases">New purchase</a>
+<a class="btn" href="#products">Add product</a></p>
+<h3>Restock soon</h3><div class="box scroll"><table>
+<tr><th>Id</th><th>Product</th><th>Category</th><th>Supplier</th><th>Cost</th><th>Price</th><th>Qty</th></tr>
+<tr><td>2</td><td>Keyboard</td><td>Electronics</td><td>TechSource</td><td>1500.0</td><td>2200.0</td><td>2</td></tr><tr><td>4</td><td>USB Cable</td><td>Electronics</td><td>TechSource</td><td>200.0</td><td>350.0</td><td>0</td></tr>
+</table></div>
+<h3>Recent sales</h3><div class="box scroll"><table>
+<tr><th>Sale Id</th><th>Customer Name</th><th>Sale Date</th><th>Total Amount</th></tr>
+<tr><td>1</td><td>Hamza</td><td>2026-12-26 10:26</td><td>3200.0</td></tr>
+</table></div>
+</section><section id="categories">
+
+
+<h1>Categories</h1>
+<form method="post" class="box row"><label>Category Name
+<input name="category_name" value="" required></label><label>Description
+<input name="description" value="" required></label><button>Add</button></form>
+<form class="row"><input name="q" placeholder="Search ID or name" value="">
+<button>Apply</button></form>
+<div class="box scroll"><table><tr><th>Category Id</th><th>Category Name</th><th>Description</th><th>Actions</th></tr>
+<tr><td>1</td><td>Electronics</td><td>Devices</td><td class="row">
+<a href="/m/categories/1/edit">Edit</a>
+<form method="post" action="/m/categories/1/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr><tr><td>2</td><td>Stationery</td><td>Office items</td><td class="row">
+<a href="/m/categories/2/edit">Edit</a>
+<form method="post" action="/m/categories/2/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr>
+</table></div>
+</section><section id="suppliers">
+
+
+<h1>Suppliers</h1>
+<form method="post" class="box row"><label>Supplier Name
+<input name="supplier_name" value="" required></label><label>Contact Person
+<input name="contact_person" value="" required></label><label>Phone
+<input name="phone" value="" required></label><label>Email
+<input name="email" value="" required></label><label>Address
+<input name="address" value="" required></label><button>Add</button></form>
+<form class="row"><input name="q" placeholder="Search ID or name" value="">
+<button>Apply</button></form>
+<div class="box scroll"><table><tr><th>Supplier Id</th><th>Supplier Name</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>Address</th><th>Actions</th></tr>
+<tr><td>1</td><td>TechSource</td><td>Ali</td><td>0300-0000000</td><td>ali@example.com</td><td>Lahore</td><td class="row">
+<a href="/m/suppliers/1/edit">Edit</a>
+<form method="post" action="/m/suppliers/1/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr><tr><td>2</td><td>PaperHouse</td><td>Sara</td><td>0300-0000000</td><td>sara@example.com</td><td>Multan</td><td class="row">
+<a href="/m/suppliers/2/edit">Edit</a>
+<form method="post" action="/m/suppliers/2/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr>
+</table></div>
+</section><section id="products">
+
+
+<h1>Products</h1>
+<form method="post" class="box row"><label>Product Name
+<input name="product_name" value="" required></label><label>Category
+
+
+<select name="category_id"><option value="">Select</option>
+<option value="1" >Electronics</option><option value="2" >Stationery</option>
+</select>
+</label><label>Supplier
+
+
+<select name="supplier_id"><option value="">Select</option>
+<option value="1" >TechSource</option><option value="2" >PaperHouse</option>
+</select>
+</label><label>Purchase Price
+<input name="purchase_price" value="" required></label><label>Selling Price
+<input name="selling_price" value="" required></label><label>Quantity
+<input name="quantity" value="" required></label><label>Reorder Level
+<input name="reorder_level" value="" required></label><button>Add</button></form>
+<form class="row"><input name="q" placeholder="Search ID or name" value="">
+
+
+
+<select name="category_id"><option value="">All categories</option>
+<option value="1" >Electronics</option><option value="2" >Stationery</option>
+</select>
+
+
+<select name="supplier_id"><option value="">All suppliers</option>
+<option value="1" >TechSource</option><option value="2" >PaperHouse</option>
+</select>
+<input name="min" placeholder="Min price" value="">
+<input name="max" placeholder="Max price" value="">
+<select name="status"><option value="" >Any stock</option><option value="available" >available</option><option value="low" >low</option><option value="out" >out</option></select>
+<select name="sort"><option >product</option><option >price</option><option >cost</option><option >qty</option></select>
+<select name="desc"><option value="0">Ascending</option><option value="1" >Descending</option></select>
+<button>Apply</button></form>
+<div class="box scroll"><table><tr><th>Id</th><th>Product</th><th>Category</th><th>Supplier</th><th>Cost</th><th>Price</th><th>Qty</th><th>Actions</th></tr>
+<tr><td>1</td><td>Mouse</td><td>Electronics</td><td>TechSource</td><td>800.0</td><td>1200.0</td><td>13</td><td class="row">
+<a href="/m/products/1/edit">Edit</a>
+<form method="post" action="/m/products/1/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr><tr><td>2</td><td>Keyboard</td><td>Electronics</td><td>TechSource</td><td>1500.0</td><td>2200.0</td><td>2</td><td class="row">
+<a href="/m/products/2/edit">Edit</a>
+<form method="post" action="/m/products/2/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr><tr><td>3</td><td>Notebook</td><td>Stationery</td><td>PaperHouse</td><td>100.0</td><td>160.0</td><td>65</td><td class="row">
+<a href="/m/products/3/edit">Edit</a>
+<form method="post" action="/m/products/3/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr><tr><td>4</td><td>USB Cable</td><td>Electronics</td><td>TechSource</td><td>200.0</td><td>350.0</td><td>0</td><td class="row">
+<a href="/m/products/4/edit">Edit</a>
+<form method="post" action="/m/products/4/delete" onsubmit="return confirm('Delete this record?')"><button class="del">Delete</button></form></td></tr>
+</table></div>
+</section><section id="purchases">
+
+
+<h1>Purchases</h1>
+<form method="post" class="box">
+
+
+<select name="supplier_id"><option value="">Select supplier</option>
+<option value="1" >TechSource</option><option value="2" >PaperHouse</option>
+</select>
+
+<div id="lines"><div class="row">
+
+<select name="product"><option value="">Select product</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<input name="qty" type="number" min="1" placeholder="Quantity">
+<input name="cost" type="number" min="0" step="0.01" placeholder="Unit cost"></div></div>
+<button type="button" onclick="lines.append(lines.firstElementChild.cloneNode(true))">Add another product</button>
+<button>Confirm purchase</button></form>
+<h3>History</h3>
+<form class="row"><input type="date" name="date" value="">
+
+
+<select name="supplier_id"><option value="">All suppliers</option>
+<option value="1" >TechSource</option><option value="2" >PaperHouse</option>
+</select>
+
+
+<select name="product_id"><option value="">All products</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<select name="sort"><option>date</option><option >total</option></select>
+<select name="desc"><option value="0">Ascending</option><option value="1" >Descending</option></select>
+<button>Apply</button></form>
+<div class="box scroll"><table>
+<tr><th>Purchase</th><th>Date</th><th>Supplier</th><th>Product</th><th>Qty</th><th>Unit Cost</th><th>Subtotal</th><th>Total</th></tr>
+<tr><td>1</td><td>2026-12-26 10:26</td><td>TechSource</td><td>Mouse</td><td>5</td><td>800.0</td><td>4000.0</td><td>4000.0</td></tr><tr><td>2</td><td>2026-12-26 10:26</td><td>PaperHouse</td><td>Notebook</td><td>20</td><td>100.0</td><td>2000.0</td><td>2000.0</td></tr>
+</table></div>
+</section><section id="sales">
+
+
+<h1>Sales</h1>
+<form method="post" class="box">
+<input name="customer" placeholder="Customer name" required>
+<div id="lines"><div class="row">
+
+<select name="product"><option value="">Select product</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<input name="qty" type="number" min="1" placeholder="Quantity">
+</div></div>
+<button type="button" onclick="lines.append(lines.firstElementChild.cloneNode(true))">Add another product</button>
+<button>Confirm sale</button></form>
+<h3>History</h3>
+<form class="row"><input type="date" name="date" value="">
+
+
+
+<select name="product_id"><option value="">All products</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<select name="sort"><option>date</option><option >total</option></select>
+<select name="desc"><option value="0">Ascending</option><option value="1" >Descending</option></select>
+<button>Apply</button></form>
+<div class="box scroll"><table>
+<tr><th>Sale</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th><th>Total</th></tr>
+<tr><td>1</td><td>2026-12-26 10:26</td><td>Hamza</td><td>Mouse</td><td>2</td><td>1200.0</td><td>2400.0</td><td>3200.0</td></tr><tr><td>1</td><td>2026-12-26 10:26</td><td>Hamza</td><td>Notebook</td><td>5</td><td>160.0</td><td>800.0</td><td>3200.0</td></tr>
+</table></div>
+</section><section id="stock">
+
+
+<h1>Stock</h1>
+<form method="post" class="box row">
+
+<select name="product_id"><option value="">Select</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<input name="quantity" type="number" min="0" placeholder="New quantity" required>
+<input name="reason" placeholder="Reason" required><button>Adjust stock</button></form>
+<h3>Current stock</h3><div class="box scroll"><table>
+<tr><th>Id</th><th>Product</th><th>Category</th><th>Supplier</th><th>Cost</th><th>Price</th><th>Qty</th></tr>
+<tr><td>1</td><td>Mouse</td><td>Electronics</td><td>TechSource</td><td>800.0</td><td>1200.0</td><td>13</td></tr><tr><td>2</td><td>Keyboard</td><td>Electronics</td><td>TechSource</td><td>1500.0</td><td>2200.0</td><td>2</td></tr><tr><td>3</td><td>Notebook</td><td>Stationery</td><td>PaperHouse</td><td>100.0</td><td>160.0</td><td>65</td></tr><tr><td>4</td><td>USB Cable</td><td>Electronics</td><td>TechSource</td><td>200.0</td><td>350.0</td><td>0</td></tr>
+</table></div>
+<h3>Movement history</h3>
+<form class="row"><input type="date" name="date" value="">
+
+
+<select name="product_id"><option value="">All products</option>
+<option value="1" >Mouse</option><option value="2" >Keyboard</option><option value="3" >Notebook</option><option value="4" >USB Cable</option>
+</select>
+<select name="type"><option value="" >All types</option><option value="IN" >IN</option><option value="OUT" >OUT</option><option value="ADJUSTMENT" >ADJUSTMENT</option></select>
+<button>Apply</button></form><div class="box scroll"><table>
+<tr><th>Product</th><th>Type</th><th>Qty</th><th>Date</th><th>Reference</th><th>Remarks</th></tr>
+<tr><td>Mouse</td><td>IN</td><td>10</td><td>2026-12-26 10:26</td><td>OPENING</td><td>Opening stock</td></tr><tr><td>Keyboard</td><td>IN</td><td>2</td><td>2026-12-26 10:26</td><td>OPENING</td><td>Opening stock</td></tr><tr><td>Notebook</td><td>IN</td><td>50</td><td>2026-12-26 10:26</td><td>OPENING</td><td>Opening stock</td></tr><tr><td>Mouse</td><td>IN</td><td>5</td><td>2026-12-26 10:26</td><td>PUR-1</td><td>Purchase</td></tr><tr><td>Notebook</td><td>IN</td><td>20</td><td>2026-12-26 10:26</td><td>PUR-2</td><td>Purchase</td></tr><tr><td>Mouse</td><td>OUT</td><td>2</td><td>2026-12-26 10:26</td><td>SAL-1</td><td>Sale</td></tr><tr><td>Notebook</td><td>OUT</td><td>5</td><td>2026-12-26 10:26</td><td>SAL-1</td><td>Sale</td></tr>
+</table></div>
+</section><section id="reports">
+
+<h1>Reports</h1>
+<div class="box"><h3>Inventory report</h3><table>
+<tr><th>Total products</th><td>4</td></tr><tr><th>Total categories</th><td>2</td></tr><tr><th>Total stock quantity</th><td>80</td></tr><tr><th>Stock purchase value</th><td>19900.0</td></tr><tr><th>Potential selling value</th><td>30400.0</td></tr><tr><th>Low stock</th><td>Keyboard</td></tr><tr><th>Out of stock</th><td>USB Cable</td></tr><tr><th>Highest priced</th><td>Keyboard</td></tr><tr><th>Lowest priced</th><td>Notebook</td></tr>
+</table></div><div class="box"><h3>Supplier report</h3><table>
+<tr><th>Total suppliers</th><td>2</td></tr><tr><th>TechSource</th><td>products: Mouse, Keyboard, USB Cable; purchases: 4000.0</td></tr><tr><th>PaperHouse</th><td>products: Notebook; purchases: 2000.0</td></tr><tr><th>Highest purchase value</th><td>TechSource (4000.0)</td></tr>
+</table></div><div class="box"><h3>Sales report</h3><table>
+<tr><th>Total sales</th><td>1</td></tr><tr><th>Revenue</th><td>3200.0</td></tr><tr><th>Products sold (units)</th><td>7</td></tr><tr><th>Best-selling product</th><td>Notebook (5)</td></tr><tr><th>Highest-value sale</th><td>Sale 1 (3200.0)</td></tr><tr><th>Sales by date</th><td>2026-12-26: 3200.0<br></td></tr>
+</table></div><div class="box"><h3>Purchase report</h3><table>
+<tr><th>Total purchases</th><td>2</td></tr><tr><th>Expenditure</th><td>6000.0</td></tr><tr><th>Most frequently purchased</th><td>Mouse, Notebook (1)</td></tr><tr><th>By supplier</th><td>TechSource: 4000.0<br>PaperHouse: 2000.0<br></td></tr>
+</table></div></section></main><script>
+function show(){var id=location.hash.slice(1),s=document.getElementById(id);if(!s||s.tagName!=='SECTION'){id='dashboard';s=document.getElementById(id)}
+document.querySelectorAll('section').forEach(function(x){x.classList.toggle('show',x===s)});
+document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+function demo(e){e.preventDefault();alert('This is a preview only. Run the app to use this feature.')}
+document.addEventListener('submit',demo,true);
+document.querySelectorAll('a[href^="/"]').forEach(function(a){a.onclick=demo});
+</script></body></html>

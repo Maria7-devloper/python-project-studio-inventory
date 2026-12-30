@@ -1,0 +1,15 @@
+{% macro table(rows) %}<div class="box scroll">{% if rows %}<table>
+<tr>{% for h in rows[0] %}<th>{{ h|replace('_',' ')|title }}</th>{% endfor %}</tr>
+{% for r in rows %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}
+</table>{% else %}No records found.{% endif %}</div>{% endmacro %}
+
+{% macro select(db, name, source, value='', blank='Select') %}
+{% set key = {'categories':['category_id','category_name'],'suppliers':['supplier_id','supplier_name'],'products':['product_id','product_name']}[source] %}
+<select name="{{ name }}"><option value="">{{ blank }}</option>
+{% for r in db.all(source) %}<option value="{{ r[key[0]] }}" {% if value|string == r[key[0]]|string %}selected{% endif %}>{{ r[key[1]] }}</option>{% endfor %}
+</select>{% endmacro %}
+
+{% macro inputs(db, fields, row={}) %}{% for f in fields %}<label>{{ f|replace('_id','')|replace('_',' ')|title }}
+{% if f == 'category_id' %}{{ select(db, f, 'categories', row.get(f)) }}
+{% elif f == 'supplier_id' %}{{ select(db, f, 'suppliers', row.get(f)) }}
+{% else %}<input name="{{ f }}" value="{{ row.get(f, '') }}" required>{% endif %}</label>{% endfor %}{% endmacro %}

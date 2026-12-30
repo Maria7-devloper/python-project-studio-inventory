@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}
+<h1>Stock</h1>
+<form method="post" class="box row">{{ m.select(g.db,'product_id','products') }}
+<input name="quantity" type="number" min="0" placeholder="New quantity" required>
+<input name="reason" placeholder="Reason" required><button>Adjust stock</button></form>
+<h3>Current stock</h3>{{ m.table(current) }}
+<h3>Movement history</h3>
+<form class="row"><input type="date" name="date" value="{{ request.args.get('date','') }}">
+{{ m.select(g.db,'product_id','products',request.args.get('product_id'),'All products') }}
+<select name="type">{% for t in ['','IN','OUT','ADJUSTMENT'] %}<option value="{{ t }}" {% if request.args.get('type')==t %}selected{% endif %}>{{ t or 'All types' }}</option>{% endfor %}</select>
+<button>Apply</button></form>{{ m.table(rows) }}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block body %}
+<section class="hero">
+<div><h1>Dashboard</h1><p>Track your inventory, manage your business efficiently!</p></div>
+<svg class="art" viewBox="0 0 220 130" aria-hidden="true">
+<ellipse cx="110" cy="122" rx="95" ry="7" fill="#1f3a37" opacity=".08"/>
+<path d="M20 58l35-14 35 14-35 14z" fill="#d8f3e8"/><path d="M20 58l35 14v46l-35-14z" fill="#8fd6bd"/><path d="M90 58L55 72v46l35-14z" fill="#b5e6d3"/>
+<path d="M62 30l30-12 30 12-30 12z" fill="#e6f2fd"/><path d="M62 30l30 12v36l-30-12z" fill="#93c5ee"/><path d="M122 30L92 42v36l30-12z" fill="#bcdcf6"/>
+<g transform="rotate(7 165 70)"><rect x="132" y="22" width="66" height="92" rx="9" fill="#a99be0"/><rect x="139" y="32" width="52" height="75" rx="5" fill="#fff"/><rect x="151" y="15" width="28" height="14" rx="5" fill="#f2a9c4"/>
+<path d="M145 49l4 4 7-8M145 68l4 4 7-8M145 87l4 4 7-8" fill="none" stroke="#2fa98c" stroke-width="3"/><path d="M162 51h22M162 70h22M162 89h16" stroke="#c9c2ee" stroke-width="4"/></g>
+</svg></section>
+<div class="cards">
+<div>Products<b>{{ inv['Total products'] if inv else 0 }}</b></div>
+<div>Stock units<b>{{ inv['Total stock quantity'] if inv else 0 }}</b></div>
+<div>Stock value<b>Rs {{ '{:,.0f}'.format(inv['Stock purchase value'] if inv else 0) }}</b></div>
+<div>Revenue<b>Rs {{ '{:,.0f}'.format(sales['Revenue']) }}</b></div></div>
+<p><a class="btn" href="{{ url_for('trade', kind='sales') }}">New sale</a>
+<a class="btn" href="{{ url_for('trade', kind='purchases') }}">New purchase</a>
+<a class="btn" href="{{ url_for('master', table='products') }}">Add product</a></p>
+<h3>Restock soon</h3>{{ table(low) }}
+<h3>Recent sales</h3>{{ table(recent) }}
+{% endblock %}

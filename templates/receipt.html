@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block body %}
+<h1>Receipt #{{ sale.sale_id }}</h1><p>{{ sale.customer_name }}, {{ sale.sale_date }}</p>
+{{ table(rows) }}<h2>Total: Rs {{ sale.total_amount }}</h2>
+{% endblock %}

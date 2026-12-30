@@ -1,0 +1,38 @@
+:root{--teal:#128a7e;--soft:#e3f4f1;--ink:#1f3a37;--line:#e4efed}
+*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#f5faf9;color:var(--ink)}
+nav{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;transition:width .2s}
+.brand{display:flex;justify-content:space-between;align-items:center;margin:0 4px 20px;font-size:20px;color:var(--teal)}
+.brand button{background:var(--soft);color:var(--teal);padding:4px 12px;font-size:20px}
+nav a{display:flex;gap:12px;align-items:center;padding:10px 12px;margin-bottom:4px;border-radius:12px;color:#55716d;text-decoration:none}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--teal);color:#fff}
+svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini nav{width:68px;padding:16px 10px}.mini nav span,.mini .brand b{display:none}.mini .brand{justify-content:center;margin:0 0 20px}
+main{flex:1;min-width:0;padding:16px 28px 32px}
+header{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}header form{flex:1;max-width:420px}header input{width:100%}
+h1{margin:0 0 20px;padding:40px 28px 20px;border-radius:20px;font-size:28px;background:radial-gradient(circle at 70% 0,#fff 0,transparent 40%),linear-gradient(120deg,#cdeee8,#dcecf9)}
+h3{margin:20px 0 10px}
+.box,.cards div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(18,138,126,.06)}
+.box{margin-bottom:16px}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+tr:hover td{background:#f7fcfb}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+input,select{padding:9px 14px;border:1px solid #d5e7e4;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button,.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:9px 18px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(1.1)}.del{background:#fde8e8;color:#b23b3b;padding:3px 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.cards b{display:block;font-size:26px}
+.cards div:nth-child(1){background:#e6f6f3}.cards div:nth-child(2){background:#eaf2fd}.cards div:nth-child(3){background:#fff5e2}.cards div:nth-child(4){background:#f2edfc}
+.msg{padding:12px 16px;border-radius:12px}.ok{background:#dcf4e6}.error{background:#fde8e8;color:#8f2525}
+@media(max-width:700px){nav{width:68px;padding:12px 8px}nav span,.brand b,.brand button{display:none}main{padding:12px}}
+.topbar{margin-bottom:16px;padding:22px 28px;border-radius:20px;background:linear-gradient(120deg,#0f766e,#14a3a0 55%,#3b82c4);color:#fff;font-size:28px;font-weight:700;text-align:center}
+h1{padding:18px 24px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:12px 28px;border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(18,138,126,.1);background:linear-gradient(115deg,#d6f4e8,#dcecfb 38%,#ebe5fb 70%,#fde4ee)}
+.hero h1{margin:0;padding:0;background:none;font-size:32px}.hero p{margin:4px 0 0;color:#47635f}
+.hero .art{width:220px;height:130px;flex-shrink:0;stroke:none;fill:initial;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(max-width:900px){.hero .art{width:160px;height:95px}.hero h1{font-size:26px}}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center;padding:16px}}
+@media(prefers-reduced-motion:reduce){.hero .art{animation:none}}
+header>form:first-child{margin-right:auto;width:100%}

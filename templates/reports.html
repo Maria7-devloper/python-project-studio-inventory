@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Reports</h1>
+{% for title, items in data.items() %}<div class="box"><h3>{{ title }}</h3><table>
+{% for k, v in items.items() %}<tr><th>{{ k }}</th><td>{% if v is mapping %}{% for a, b in v.items() %}{{ a }}: {{ b }}<br>{% endfor %}{% else %}{{ v }}{% endif %}</td></tr>{% endfor %}
+</table></div>{% endfor %}{% endblock %}

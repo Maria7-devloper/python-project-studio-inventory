@@ -1,0 +1,101 @@
+[
+  {
+    "movement_id": 1,
+    "product_id": 1,
+    "movement_type": "IN",
+    "quantity": 10,
+    "reference_id": "OPENING",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Opening stock"
+  },
+  {
+    "movement_id": 2,
+    "product_id": 2,
+    "movement_type": "IN",
+    "quantity": 2,
+    "reference_id": "OPENING",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Opening stock"
+  },
+  {
+    "movement_id": 3,
+    "product_id": 3,
+    "movement_type": "IN",
+    "quantity": 50,
+    "reference_id": "OPENING",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Opening stock"
+  },
+  {
+    "movement_id": 4,
+    "product_id": 1,
+    "movement_type": "IN",
+    "quantity": 5,
+    "reference_id": "PUR-1",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Purchase"
+  },
+  {
+    "movement_id": 5,
+    "product_id": 3,
+    "movement_type": "IN",
+    "quantity": 20,
+    "reference_id": "PUR-2",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Purchase"
+  },
+  {
+    "movement_id": 6,
+    "product_id": 1,
+    "movement_type": "OUT",
+    "quantity": 2,
+    "reference_id": "SAL-1",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Sale"
+  },
+  {
+    "movement_id": 7,
+    "product_id": 3,
+    "movement_type": "OUT",
+    "quantity": 5,
+    "reference_id": "SAL-1",
+    "movement_date": "2026-12-26 10:26",
+    "remarks": "Sale"
+  },
+  {
+    "movement_id": 8,
+    "product_id": 5,
+    "movement_type": "IN",
+    "quantity": 15,
+    "reference_id": "OPENING",
+    "movement_date": "2026-12-27 06:24",
+    "remarks": "Opening stock"
+  },
+  {
+    "movement_id": 9,
+    "product_id": 5,
+    "movement_type": "IN",
+    "quantity": 5,
+    "reference_id": "PUR-3",
+    "movement_date": "2026-12-27 06:35",
+    "remarks": "Purchase"
+  },
+  {
+    "movement_id": 10,
+    "product_id": 5,
+    "movement_type": "OUT",
+    "quantity": 2,
+    "reference_id": "SAL-2",
+    "movement_date": "2026-12-27 06:42",
+    "remarks": "Sale"
+  },
+  {
+    "movement_id": 11,
+    "product_id": 5,
+    "movement_type": "ADJUSTMENT",
+    "quantity": -1,
+    "reference_id": "MANUAL",
+    "movement_date": "2026-12-27 06:47",
+    "remarks": "Dameged item"
+  }
+]

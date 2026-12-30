@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}
+<h1>Edit record</h1><form method="post" class="box row">{{ m.inputs(g.db, fields, row) }}<button>Save changes</button></form>
+{% endblock %}

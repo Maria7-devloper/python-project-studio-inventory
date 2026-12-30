@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventory</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<script>try{if(localStorage.getItem('mini')==='1')document.body.classList.add('mini')}catch(e){}</script>
+{% macro icon(d) %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ d }}"/></svg>{% endmacro %}
+{% macro link(url, label, d) %}<a href="{{ url }}" title="{{ label }}" class="{{ 'on' if request.path == url }}">{{ icon(d) }}<span>{{ label }}</span></a>{% endmacro %}
+<nav>
+<div class="brand"><b>Stockly</b><button type="button" aria-label="Expand or collapse menu"
+ onclick="var m=document.body.classList.toggle('mini');try{localStorage.setItem('mini',m?'1':'0')}catch(e){}">&#9776;</button></div>
+{{ link(url_for('dashboard'), 'Dashboard', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z') }}
+{{ link(url_for('master', table='categories'), 'Categories', 'M3 6h7l2 2h9v11H3z') }}
+{{ link(url_for('master', table='suppliers'), 'Suppliers', 'M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 100-.1M17 19a2 2 0 100-.1') }}
+{{ link(url_for('master', table='products'), 'Products', 'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10') }}
+{{ link(url_for('trade', kind='purchases'), 'Purchases', 'M3 4h3l2 11h10l3-8H7M9 20h.1M17 20h.1') }}
+{{ link(url_for('trade', kind='sales'), 'Sales', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6') }}
+{{ link(url_for('stock'), 'Stock', 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5') }}
+{{ link(url_for('reports'), 'Reports', 'M4 20V10M10 20V4M16 20v-7M22 20H2') }}
+</nav>
+<main>
+<div class="topbar">Inventory Management System</div>
+<header><form action="{{ url_for('master', table='products') }}"><input name="q" placeholder="Search products..." aria-label="Search products"></form>
+<a class="btn" href="{{ url_for('trade', kind='sales') }}">+ New sale</a><form method="post" action="{{ url_for('logout') }}" style="flex:0"><button>Logout</button></form></header>
+{% for kind, m in get_flashed_messages(with_categories=true) %}<p class="msg {{ kind }}">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>
